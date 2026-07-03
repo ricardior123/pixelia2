@@ -1,0 +1,529 @@
+/* ================================================================
+   PIXELIA - style.css
+   ----------------------------------------------------------------
+   Paleta: "aldea al atardecer" (dusk village) - tonos cálidos de
+   horizonte naranja mezclados con verdes de bosque y madera tallada.
+   Tipografía: "Press Start 2P" (logo y botones) + "VT323" (texto).
+   ================================================================ */
+
+/* ---------- Fuentes pixel (Google Fonts) ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+/* ---------- Variables de color y medidas ---------- */
+:root{
+    /* Cielo de atardecer */
+    --sky-top:#16213e;
+    --sky-mid:#3e5c76;
+    --sky-horizon:#f2a65a;
+
+    /* Vegetación */
+    --green-deep:#2f4d34;
+    --green-mid:#3b6e4f;
+    --green-light:#7ea86f;
+
+    /* Madera del panel */
+    --wood-dark:#5a3921;
+    --wood-mid:#8b5e34;
+    --wood-light:#c68b59;
+
+    /* Piedra / paneles secundarios */
+    --slate:#4a4e69;
+    --slate-light:#767b99;
+
+    /* Acentos por acción */
+    --accent-gold:#f2a65a;
+    --accent-green:#588157;
+    --accent-blue:#4f86c6;
+    --accent-red:#b33951;
+    --accent-grey:#5c6b73;
+
+    --text-light:#fdf6e3;
+    --text-dark:#2b1d0e;
+
+    --pixel-radius:4px;
+    --border-pixel: 4px solid var(--text-dark);
+}
+
+/* ---------- Reset básico ---------- */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    image-rendering: pixelated;
+}
+
+html, body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    font-family:'VT323', monospace;
+    color:var(--text-light);
+}
+
+button{
+    font-family:inherit;
+    cursor:pointer;
+    border:none;
+    background:none;
+}
+
+/* ================================================================
+   ESCENA DE FONDO PIXEL ART
+   ================================================================ */
+.pixel-scene{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    overflow:hidden;
+}
+
+/* Cielo con degradado de atardecer */
+.sky{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(180deg,
+        var(--sky-top) 0%,
+        var(--sky-mid) 45%,
+        var(--sky-horizon) 100%);
+}
+
+/* Sol pixelado (octágono generado con clip-path escalonado) */
+.sun{
+    position:absolute;
+    top:14%;
+    right:15%;
+    width:90px;
+    height:90px;
+    background:radial-gradient(circle at 35% 35%, #fff2c2, var(--accent-gold) 70%);
+    clip-path:polygon(
+        30% 0%,70% 0%,85% 15%,100% 30%,100% 70%,85% 85%,
+        70% 100%,30% 100%,15% 85%,0% 70%,0% 30%,15% 15%
+    );
+    animation:sun-glow 4s ease-in-out infinite;
+}
+@keyframes sun-glow{
+    0%,100%{ filter:drop-shadow(0 0 12px rgba(242,166,90,.6)); }
+    50%{ filter:drop-shadow(0 0 28px rgba(242,166,90,.9)); }
+}
+
+/* Nubes pixeladas (bloques apilados con box-shadow) */
+.cloud{
+    position:absolute;
+    width:16px;
+    height:16px;
+    background:#fdf6e3;
+    opacity:.85;
+    box-shadow:
+        16px 0 0 #fdf6e3, -16px 0 0 #fdf6e3,
+        32px 0 0 #fdf6e3, -32px 0 0 #fdf6e3,
+        0 -16px 0 #fdf6e3, 16px -16px 0 #fdf6e3, -16px -16px 0 #fdf6e3;
+}
+.cloud-1{ top:12%; left:-10%; animation:drift 40s linear infinite; }
+.cloud-2{ top:22%; left:-30%; transform:scale(.7); animation:drift 55s linear infinite; }
+.cloud-3{ top:8%;  left:-50%; transform:scale(.5); animation:drift 65s linear infinite; }
+@keyframes drift{
+    from{ transform:translateX(0) scale(var(--s,1)); }
+    to{ transform:translateX(130vw) scale(var(--s,1)); }
+}
+
+/* Montañas pixeladas (dos capas, silueta escalonada) */
+.mountains{
+    position:absolute;
+    bottom:22%;
+    width:100%;
+    height:26%;
+}
+.mountains-back{
+    background:var(--slate-light);
+    opacity:.55;
+    clip-path:polygon(
+        0% 100%,0% 60%,8% 60%,8% 40%,16% 40%,16% 55%,26% 55%,26% 30%,
+        34% 30%,34% 50%,44% 50%,44% 20%,52% 20%,52% 45%,62% 45%,62% 60%,
+        70% 60%,70% 35%,80% 35%,80% 55%,90% 55%,90% 65%,100% 65%,100% 100%
+    );
+}
+.mountains-front{
+    bottom:18%;
+    background:var(--slate);
+    clip-path:polygon(
+        0% 100%,0% 75%,10% 75%,10% 50%,20% 50%,20% 65%,30% 65%,30% 40%,
+        40% 40%,40% 60%,50% 60%,50% 35%,60% 35%,60% 58%,70% 58%,70% 45%,
+        80% 45%,80% 68%,90% 68%,90% 78%,100% 78%,100% 100%
+    );
+}
+
+/* Línea de árboles pixel (pino de bloques) */
+.tree-line{
+    position:absolute;
+    bottom:16%;
+    width:100%;
+    height:14%;
+}
+.tree{
+    position:absolute;
+    bottom:0;
+    width:28px;
+    height:46px;
+}
+.tree::before{ /* tronco */
+    content:"";
+    position:absolute;
+    bottom:0;
+    left:11px;
+    width:6px;
+    height:14px;
+    background:var(--wood-dark);
+}
+.tree::after{ /* copa en 3 bloques escalonados */
+    content:"";
+    position:absolute;
+    bottom:10px;
+    left:0;
+    width:28px;
+    height:34px;
+    background:var(--green-deep);
+    box-shadow:
+        6px -10px 0 -2px var(--green-mid),
+        -6px -10px 0 -2px var(--green-mid),
+        0 -20px 0 -6px var(--green-light);
+    clip-path:polygon(50% 0%,100% 40%,80% 40%,100% 70%,75% 70%,100% 100%,0% 100%,25% 70%,0% 70%,20% 40%,0% 40%);
+}
+.tree-1{ left:4%;  transform:scale(1.1); }
+.tree-2{ left:20%; transform:scale(.8); }
+.tree-3{ left:45%; transform:scale(1.3); }
+.tree-4{ left:68%; transform:scale(.9); }
+.tree-5{ left:85%; transform:scale(1.05); }
+
+/* Césped en primer plano con textura a rayas y borde irregular */
+.grass{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    height:18%;
+    background:
+        repeating-linear-gradient(90deg,
+            var(--green-mid) 0 24px,
+            var(--green-deep) 24px 48px),
+        radial-gradient(circle, var(--accent-gold) 2px, transparent 3px) 10% 30% / 60px 60px,
+        radial-gradient(circle, var(--text-light) 2px, transparent 3px) 70% 60% / 80px 80px;
+    clip-path:polygon(
+        0% 20%,5% 10%,10% 22%,15% 8%,20% 18%,25% 6%,30% 20%,35% 10%,
+        40% 22%,45% 8%,50% 18%,55% 6%,60% 20%,65% 10%,70% 22%,75% 8%,
+        80% 18%,85% 6%,90% 20%,95% 10%,100% 20%,100% 100%,0% 100%
+    );
+}
+
+/* Partículas flotantes (luciérnagas) */
+.particle{
+    position:absolute;
+    bottom:15%;
+    width:4px;
+    height:4px;
+    background:var(--accent-gold);
+    box-shadow:0 0 6px 2px rgba(242,166,90,.8);
+    border-radius:50%;
+    animation:float-up 6s ease-in infinite;
+    opacity:0;
+}
+.p1{ left:8%;  animation-delay:0s; }
+.p2{ left:18%; animation-delay:1.2s; }
+.p3{ left:30%; animation-delay:2.4s; }
+.p4{ left:42%; animation-delay:.6s; }
+.p5{ left:55%; animation-delay:3s; }
+.p6{ left:68%; animation-delay:1.8s; }
+.p7{ left:80%; animation-delay:2.7s; }
+.p8{ left:92%; animation-delay:.3s; }
+@keyframes float-up{
+    0%{ transform:translateY(0); opacity:0; }
+    15%{ opacity:1; }
+    100%{ transform:translateY(-220px) translateX(10px); opacity:0; }
+}
+
+/* ================================================================
+   CONTENEDOR PRINCIPAL DE UI
+   ================================================================ */
+.game-container{
+    position:relative;
+    z-index:1;
+    width:100%;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    padding:4vh 4vw;
+    overflow-y:auto;
+}
+
+/* ---------- Logo ---------- */
+.logo-container{
+    text-align:center;
+    margin-bottom:3vh;
+    animation:logo-drop .8s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes logo-drop{
+    from{ transform:translateY(-60px); opacity:0; }
+    to{ transform:translateY(0); opacity:1; }
+}
+.game-logo{
+    font-family:'Press Start 2P', monospace;
+    font-size:clamp(2rem, 6vw, 3.6rem);
+    letter-spacing:2px;
+    text-shadow:
+        4px 4px 0 var(--text-dark),
+        6px 6px 0 rgba(0,0,0,.35);
+}
+.logo-pixel{ color:var(--text-light); }
+.logo-accent{ color:var(--accent-gold); }
+.game-subtitle{
+    font-size:1.4rem;
+    margin-top:.8rem;
+    color:var(--sky-horizon);
+    text-shadow:2px 2px 0 var(--text-dark);
+}
+
+/* ================================================================
+   PANELES (menú, login, registro, configuración) estilo tablón de madera
+   ================================================================ */
+.screen{
+    display:none;
+    width:min(420px, 90vw);
+    background:linear-gradient(160deg, var(--wood-mid), var(--wood-dark));
+    border:var(--border-pixel);
+    box-shadow:
+        inset 4px 4px 0 var(--wood-light),
+        inset -4px -4px 0 rgba(0,0,0,.4),
+        8px 8px 0 rgba(0,0,0,.35);
+    clip-path:polygon(
+        12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),
+        calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px
+    );
+    padding:2rem 1.6rem;
+    opacity:0;
+    transform:translateY(20px) scale(.97);
+    transition:opacity .35s ease, transform .35s ease;
+}
+.screen.active{
+    display:block;
+    opacity:1;
+    transform:translateY(0) scale(1);
+}
+.modal-small{ text-align:center; }
+
+.panel-title{
+    font-family:'Press Start 2P', monospace;
+    font-size:1.1rem;
+    text-align:center;
+    margin-bottom:1.4rem;
+    color:var(--text-light);
+    text-shadow:2px 2px 0 var(--text-dark);
+}
+
+/* ---------- Menú de botones ---------- */
+.menu-buttons{
+    list-style:none;
+    display:flex;
+    flex-direction:column;
+    gap:1rem;
+}
+
+/* ---------- Botones estilo bloque/pixel con bisel 3D ---------- */
+.pixel-btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:.7rem;
+    width:100%;
+    padding:.9rem 1rem;
+    font-family:'Press Start 2P', monospace;
+    font-size:.8rem;
+    color:var(--text-light);
+    background:var(--accent-green);
+    border:3px solid var(--text-dark);
+    box-shadow:
+        inset -4px -4px 0 rgba(0,0,0,.35),
+        inset 4px 4px 0 rgba(255,255,255,.25),
+        4px 4px 0 rgba(0,0,0,.4);
+    transition:transform .12s ease, box-shadow .12s ease, filter .2s ease;
+}
+.pixel-btn:hover{
+    transform:translate(-2px,-2px) scale(1.03);
+    box-shadow:
+        inset -4px -4px 0 rgba(0,0,0,.35),
+        inset 4px 4px 0 rgba(255,255,255,.3),
+        6px 6px 0 rgba(0,0,0,.45);
+    filter:brightness(1.12);
+}
+.pixel-btn:active{
+    transform:translate(2px,2px) scale(.98);
+    box-shadow:
+        inset 4px 4px 0 rgba(0,0,0,.35),
+        inset -2px -2px 0 rgba(255,255,255,.2),
+        1px 1px 0 rgba(0,0,0,.4);
+}
+
+/* Color por acción (mismo lenguaje visual, distinto significado) */
+.btn-play{ background:var(--accent-green); }
+.btn-login{ background:var(--accent-blue); }
+.btn-register{ background:var(--accent-gold); color:var(--text-dark); text-shadow:1px 1px 0 rgba(255,255,255,.3); }
+.btn-settings{ background:var(--accent-grey); }
+.btn-exit{ background:var(--accent-red); }
+.btn-fullscreen{ background:var(--accent-blue); font-size:.7rem; padding:.6rem .9rem; }
+.btn-submit{ background:var(--accent-green); margin-top:.6rem; }
+.btn-back-menu{ background:var(--accent-grey); }
+
+.btn-icon{ font-size:1.1rem; }
+
+/* Botón "volver" discreto arriba de los paneles */
+.btn-back{
+    font-family:'VT323', monospace;
+    font-size:1.2rem;
+    color:var(--sky-horizon);
+    margin-bottom:1rem;
+    background:none;
+    border:none;
+}
+.btn-back:hover{ text-decoration:underline; }
+
+/* ================================================================
+   FORMULARIOS
+   ================================================================ */
+.pixel-form{
+    display:flex;
+    flex-direction:column;
+    gap:.4rem;
+}
+.pixel-form label{
+    font-size:1.15rem;
+    margin-top:.5rem;
+    color:var(--text-light);
+}
+.pixel-form input[type="text"],
+.pixel-form input[type="number"],
+.pixel-form input[type="email"],
+.pixel-form input[type="password"],
+.pixel-form select{
+    font-family:'VT323', monospace;
+    font-size:1.2rem;
+    padding:.5rem .6rem;
+    background:var(--text-light);
+    color:var(--text-dark);
+    border:3px solid var(--text-dark);
+    box-shadow:inset 2px 2px 0 rgba(0,0,0,.2);
+}
+.pixel-form input:focus,
+.pixel-form select:focus{
+    outline:3px solid var(--accent-gold);
+}
+
+.switch-link{
+    text-align:center;
+    margin-top:1rem;
+    font-size:1.1rem;
+}
+.switch-link a{
+    color:var(--accent-gold);
+}
+
+/* ================================================================
+   CONFIGURACIÓN
+   ================================================================ */
+.settings-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:1rem;
+    margin-bottom:1.4rem;
+    font-size:1.2rem;
+}
+
+/* Switch estilo pixel */
+.pixel-switch{
+    position:relative;
+    width:52px;
+    height:26px;
+    display:inline-block;
+}
+.pixel-switch input{
+    opacity:0;
+    width:0;
+    height:0;
+}
+.switch-track{
+    position:absolute;
+    inset:0;
+    background:var(--accent-grey);
+    border:3px solid var(--text-dark);
+    cursor:pointer;
+    transition:background .2s ease;
+}
+.switch-track::before{
+    content:"";
+    position:absolute;
+    left:2px;
+    top:2px;
+    width:16px;
+    height:16px;
+    background:var(--text-light);
+    transition:transform .2s ease;
+}
+.pixel-switch input:checked + .switch-track{ background:var(--accent-green); }
+.pixel-switch input:checked + .switch-track::before{ transform:translateX(24px); }
+
+/* Slider de volumen estilo pixel */
+.pixel-range{
+    -webkit-appearance:none;
+    width:140px;
+    height:10px;
+    background:var(--text-dark);
+    border:2px solid var(--text-dark);
+}
+.pixel-range::-webkit-slider-thumb{
+    -webkit-appearance:none;
+    width:18px;
+    height:18px;
+    background:var(--accent-gold);
+    border:2px solid var(--text-dark);
+    cursor:pointer;
+}
+.pixel-range::-moz-range-thumb{
+    width:18px;
+    height:18px;
+    background:var(--accent-gold);
+    border:2px solid var(--text-dark);
+    cursor:pointer;
+}
+
+/* ================================================================
+   CONFIRMACIÓN DE SALIDA
+   ================================================================ */
+.exit-buttons{
+    display:flex;
+    gap:1rem;
+    justify-content:center;
+    margin-top:1rem;
+}
+.exit-buttons .pixel-btn{ width:auto; padding:.8rem 1.2rem; }
+
+/* ================================================================
+   RESPONSIVE
+   ================================================================ */
+@media (max-width:600px){
+    .game-logo{ font-size:1.8rem; }
+    .game-subtitle{ font-size:1.1rem; }
+    .pixel-btn{ font-size:.65rem; padding:.8rem .6rem; }
+    .screen{ padding:1.4rem 1rem; }
+    .tree{ width:20px; height:34px; }
+    .sun{ width:60px; height:60px; top:8%; }
+}
+
+@media (max-height:600px){
+    .logo-container{ margin-bottom:1.2vh; }
+    .game-logo{ font-size:1.6rem; }
+}
+
+/* Respeta preferencia de reducir animaciones */
+@media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
